@@ -26,16 +26,23 @@ MinQueue<T>::MinQueue(T* A, int n) {
     and the side of the array and initializes into the
     min heap class.
     */
+    // I just realized and added a new thing
+
     if (n < 0) {
         throw std::invalid_argument("n must be non-negative");
     }
-    numberOfElements = n;
-    capacity = n + 100;
-    myArray = new T[capacity];
-    for (int i = 0; i < numberOfElements; i++) {
-        myArray[i] = A[i];
-    } 
-    build_heap(); //call build heap here as we need a heap not a normal array
+    // I added extra precation just in case there is a nullptr array;
+    if (A != nullptr) {
+        numberOfElements = n;
+        capacity = n + 100;
+        myArray = new T[capacity];
+        for (int i = 0; i < numberOfElements; i++) {
+            myArray[i] = A[i];
+        } 
+        build_heap(); //call build heap here as we need a heap not a normal array
+    } else {
+        throw std::invalid_argument("nullptr can't be passed through");
+    }
 }
 
 template <class T>
@@ -94,6 +101,7 @@ MinQueue<T>& MinQueue<T>::operator=(const MinQueue<T>& other) {
 
 template <class T>
 void MinQueue<T>::insert(T x) {
+
     allocate(numberOfElements + 1);
     int i = numberOfElements++;
     myArray[i] = x;
@@ -125,6 +133,7 @@ T MinQueue<T>::extract_min(){
     }
     return root;
 }
+
 template <class T>
 void MinQueue<T>::decrease_key(int i, T k){
     if (i < 0 || i >= numberOfElements) {
@@ -147,6 +156,10 @@ void MinQueue<T>::min_heapify(int i) {
     the children are heaps and the post condition is index i will then be a heap. 
     This runs recursively until index i is a heap. 
     */
+
+    if (i < 0 || i >= numberOfElements) {
+        throw std::runtime_error("index out of range");
+    }
     int l = left(i);
     int r = right(i);
     int smallest = i;

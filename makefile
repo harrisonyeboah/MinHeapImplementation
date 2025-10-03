@@ -1,5 +1,9 @@
-test: test_minqueue_example.o
-	g++ -o test test_minqueue_example.o
-	
-test_minqueue_example.o: test_minqueue_example.cpp MinQueue.h MinQueue.cpp
-	g++ -c test_minqueue_example.cpp
+test: minqueue_test.o
+	g++ -std=c++17 -Wall -o test minqueue_test.o
+
+minqueue_test.o: minqueue_test.cpp MinQueue.h
+	g++ -std=c++17 -Wall -c minqueue_test.cpp
+
+clean:
+	rm -f *.o test
+
